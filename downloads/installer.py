@@ -242,7 +242,7 @@ except ImportError:
 from config import SESSION_FILE, REVIEWS_FILE
 
 FIKARO_URL = "https://api.fikaro.ir/learnpython/v1"
-FIKARO_KEY = "apck_prod_6113606fd035d938e8081827965a19a06238d86ddac0d5b8677044a480457cd2"
+FIKARO_KEY = os.getenv("FIKARO_API_KEY", "")  # Set this privately only when needed.
 
 SESSION = {"user": None, "token": None, "is_admin": False}
 
@@ -2106,8 +2106,10 @@ def create_project():
     print("=" * 60)
 
     if os.path.exists(project_path):
-        print(f"[!] Removing old folder: {PROJECT}/")
-        shutil.rmtree(project_path)
+        print(f"[!] Folder already exists: {PROJECT}/")
+        print("    Move or rename that folder before running the installer again.")
+        print("    No existing files were changed or deleted.")
+        return
 
     os.makedirs(project_path)
     print(f"[+] Created: {PROJECT}/")
